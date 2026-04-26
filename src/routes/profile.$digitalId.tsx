@@ -1,7 +1,10 @@
 import { createFileRoute, useNavigate, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { Share2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { rememberDigitalId } from "@/components/BottomNav";
 
 export const Route = createFileRoute("/profile/$digitalId")({
   component: ProfilePage,
