@@ -258,9 +258,9 @@ function DashboardPage() {
           <Link to="/" className="hover:text-orange-400">
             Home
           </Link>
-          <Link to="/ussd" className="hover:text-orange-400">
+          <a href="/ussd" className="hover:text-orange-400">
             USSD
-          </Link>
+          </a>
         </div>
       </div>
     </div>
