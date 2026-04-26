@@ -70,6 +70,8 @@ function RootComponent() {
   return (
     <div id="app-shell">
       <Outlet />
+      <BottomNav />
+      <Toaster theme="dark" />
     </div>
   );
 }
