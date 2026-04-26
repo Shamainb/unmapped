@@ -39,6 +39,10 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "UNMAPPED" },
+      { name: "twitter:description", content: "UNMAPPED — recognising untapped talent." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/696200a3-e5fc-466f-95c2-c77947b2ff10/id-preview-01829c58--38ad66b9-0750-43cb-8004-f0c7fe57ceed.lovable.app-1777195952939.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/696200a3-e5fc-466f-95c2-c77947b2ff10/id-preview-01829c58--38ad66b9-0750-43cb-8004-f0c7fe57ceed.lovable.app-1777195952939.png" },
     ],
     links: [
       {
