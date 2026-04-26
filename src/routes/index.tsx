@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { countryConfigs } from "@/data/countryConfigs";
 import { mapToISCO, generateDigitalID } from "@/lib/helpers";
+import { rememberDigitalId } from "@/components/BottomNav";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
@@ -98,6 +99,7 @@ function IntakePage() {
 
       if (error) throw error;
 
+      rememberDigitalId(digital_id);
       navigate({ to: "/profile/$digitalId", params: { digitalId: digital_id } });
     } catch (err) {
       console.error(err);
