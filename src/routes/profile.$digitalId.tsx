@@ -258,6 +258,13 @@ function ProfilePage() {
             View Job Matches & Wage Data →
           </button>
           <button
+            onClick={handleShare}
+            className="w-full bg-gray-800 text-white font-medium py-4 rounded-xl text-base border border-gray-700 flex items-center justify-center gap-2"
+          >
+            <Share2 size={18} />
+            Share my ID
+          </button>
+          <button
             onClick={() => navigate({ to: "/ussd" })}
             className="w-full bg-gray-800 text-gray-300 font-medium py-4 rounded-xl text-base border border-gray-700"
           >
