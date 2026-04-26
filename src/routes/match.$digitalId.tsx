@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { wages as ghanaWages, opportunities as ghanaOpportunities } from "@/data/ghanaData";
 import type { WageData, Opportunity } from "@/data/ghanaData";
 import { ghana, india } from "@/data/countryConfigs";
+import { rememberDigitalId } from "@/components/BottomNav";
 
 export const Route = createFileRoute("/match/$digitalId")({
   component: MatchPage,
@@ -91,6 +92,7 @@ function MatchPage() {
         setError("Profile not found");
       } else {
         setProfile(data as Profile);
+        if (data.digital_id) rememberDigitalId(data.digital_id);
       }
       setLoading(false);
     }
