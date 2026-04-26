@@ -264,12 +264,9 @@ function ProfilePage() {
             <Share2 size={18} />
             Share my ID
           </button>
-          <button
-            onClick={() => navigate({ to: "/ussd" })}
-            className="w-full bg-gray-800 text-gray-300 font-medium py-4 rounded-xl text-base border border-gray-700"
-          >
+          <div className="w-full bg-gray-800 text-gray-300 font-medium py-4 rounded-xl text-base border border-gray-700 text-center">
             📱 USSD Access (*384*{ussdDigits}#)
-          </button>
+          </div>
         </div>
       </div>
     </div>
