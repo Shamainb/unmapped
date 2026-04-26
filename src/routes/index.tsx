@@ -111,7 +111,7 @@ function IntakePage() {
   const labelClass = "block text-gray-500 text-xs uppercase tracking-wide mb-2";
 
   return (
-    <div className="min-h-screen px-5 py-8" style={{ backgroundColor: "#030712" }}>
+    <div className="min-h-screen px-5 py-8 pb-24" style={{ backgroundColor: "#030712" }}>
       <div className="mx-auto w-full max-w-[480px]">
         <header className="mb-8">
           <p className="text-orange-400 font-semibold text-sm tracking-wide">UNMAPPED</p>
