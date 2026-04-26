@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProfileDigitalIdRouteImport } from './routes/profile.$digitalId'
+import { Route as MatchDigitalIdRouteImport } from './routes/match.$digitalId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,30 +23,39 @@ const ProfileDigitalIdRoute = ProfileDigitalIdRouteImport.update({
   path: '/profile/$digitalId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MatchDigitalIdRoute = MatchDigitalIdRouteImport.update({
+  id: '/match/$digitalId',
+  path: '/match/$digitalId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/match/$digitalId': typeof MatchDigitalIdRoute
   '/profile/$digitalId': typeof ProfileDigitalIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/match/$digitalId': typeof MatchDigitalIdRoute
   '/profile/$digitalId': typeof ProfileDigitalIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/match/$digitalId': typeof MatchDigitalIdRoute
   '/profile/$digitalId': typeof ProfileDigitalIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/profile/$digitalId'
+  fullPaths: '/' | '/match/$digitalId' | '/profile/$digitalId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/profile/$digitalId'
-  id: '__root__' | '/' | '/profile/$digitalId'
+  to: '/' | '/match/$digitalId' | '/profile/$digitalId'
+  id: '__root__' | '/' | '/match/$digitalId' | '/profile/$digitalId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MatchDigitalIdRoute: typeof MatchDigitalIdRoute
   ProfileDigitalIdRoute: typeof ProfileDigitalIdRoute
 }
 
@@ -65,13 +75,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileDigitalIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/match/$digitalId': {
+      id: '/match/$digitalId'
+      path: '/match/$digitalId'
+      fullPath: '/match/$digitalId'
+      preLoaderRoute: typeof MatchDigitalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MatchDigitalIdRoute: MatchDigitalIdRoute,
   ProfileDigitalIdRoute: ProfileDigitalIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
