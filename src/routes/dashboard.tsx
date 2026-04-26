@@ -127,7 +127,7 @@ function DashboardPage() {
   const skillsGap = useMemo(() => SKILLS_GAP[activeCountry], [activeCountry]);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white">
+    <div className="min-h-screen bg-[#030712] text-white pb-24">
       <div className="max-w-[480px] mx-auto px-5 py-6 space-y-4">
         {/* Header */}
         <div className="flex items-start justify-between">

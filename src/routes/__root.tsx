@@ -1,4 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/sonner";
+import { BottomNav } from "@/components/BottomNav";
 
 import appCss from "../styles.css?url";
 
@@ -68,6 +70,8 @@ function RootComponent() {
   return (
     <div id="app-shell">
       <Outlet />
+      <BottomNav />
+      <Toaster theme="dark" />
     </div>
   );
 }

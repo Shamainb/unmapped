@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { countryConfigs } from "@/data/countryConfigs";
 import { mapToISCO, generateDigitalID } from "@/lib/helpers";
+import { rememberDigitalId } from "@/components/BottomNav";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
@@ -98,6 +99,7 @@ function IntakePage() {
 
       if (error) throw error;
 
+      rememberDigitalId(digital_id);
       navigate({ to: "/profile/$digitalId", params: { digitalId: digital_id } });
     } catch (err) {
       console.error(err);
@@ -111,7 +113,7 @@ function IntakePage() {
   const labelClass = "block text-gray-500 text-xs uppercase tracking-wide mb-2";
 
   return (
-    <div className="min-h-screen px-5 py-8" style={{ backgroundColor: "#030712" }}>
+    <div className="min-h-screen px-5 py-8 pb-24" style={{ backgroundColor: "#030712" }}>
       <div className="mx-auto w-full max-w-[480px]">
         <header className="mb-8">
           <p className="text-orange-400 font-semibold text-sm tracking-wide">UNMAPPED</p>

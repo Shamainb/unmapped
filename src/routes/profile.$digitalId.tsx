@@ -1,7 +1,10 @@
 import { createFileRoute, useNavigate, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { Share2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { rememberDigitalId } from "@/components/BottomNav";
 
 export const Route = createFileRoute("/profile/$digitalId")({
   component: ProfilePage,
@@ -88,6 +91,7 @@ function ProfilePage() {
         setError("Profile not found");
       } else {
         setProfile(data as Profile);
+        if (data.digital_id) rememberDigitalId(data.digital_id);
       }
       setLoading(false);
     }
@@ -96,6 +100,29 @@ function ProfilePage() {
       cancelled = true;
     };
   }, [digitalId]);
+
+  async function handleShare() {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const shareData = {
+      title: "My UNMAPPED Digital Skills ID",
+      text: `${profile?.full_name ?? ""} — ${profile?.digital_id ?? ""}`,
+      url,
+    };
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      // user cancelled or share failed — fall through to clipboard
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("Copied!");
+    } catch {
+      toast.error("Could not copy link");
+    }
+  }
 
   if (loading) {
     return (
@@ -134,7 +161,7 @@ function ProfilePage() {
   const ussdDigits = (profile.digital_id ?? "").match(/\d{4}/)?.[0] ?? "0000";
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white">
+    <div className="min-h-screen bg-[#030712] text-white pb-24">
       <div className="max-w-[480px] mx-auto px-5 py-8">
         {/* Header */}
         <div className="mb-5">
@@ -229,6 +256,13 @@ function ProfilePage() {
             className="w-full bg-orange-500 text-white font-bold py-4 rounded-xl text-base"
           >
             View Job Matches & Wage Data →
+          </button>
+          <button
+            onClick={handleShare}
+            className="w-full bg-gray-800 text-white font-medium py-4 rounded-xl text-base border border-gray-700 flex items-center justify-center gap-2"
+          >
+            <Share2 size={18} />
+            Share my ID
           </button>
           <button
             onClick={() => navigate({ to: "/ussd" })}
