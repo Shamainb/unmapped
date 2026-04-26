@@ -91,6 +91,7 @@ function ProfilePage() {
         setError("Profile not found");
       } else {
         setProfile(data as Profile);
+        if (data.digital_id) rememberDigitalId(data.digital_id);
       }
       setLoading(false);
     }
@@ -99,6 +100,29 @@ function ProfilePage() {
       cancelled = true;
     };
   }, [digitalId]);
+
+  async function handleShare() {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const shareData = {
+      title: "My UNMAPPED Digital Skills ID",
+      text: `${profile?.full_name ?? ""} — ${profile?.digital_id ?? ""}`,
+      url,
+    };
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      // user cancelled or share failed — fall through to clipboard
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("Copied!");
+    } catch {
+      toast.error("Could not copy link");
+    }
+  }
 
   if (loading) {
     return (
