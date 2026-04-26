@@ -225,9 +225,7 @@ function ProfilePage() {
         {/* Buttons */}
         <div className="mt-5 space-y-3">
           <button
-            onClick={() =>
-              navigate({ to: "/match/$digitalId", params: { digitalId } })
-            }
+            onClick={() => navigate({ to: `/match/${digitalId}` })}
             className="w-full bg-orange-500 text-white font-bold py-4 rounded-xl text-base"
           >
             View Job Matches & Wage Data →
